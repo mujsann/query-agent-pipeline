@@ -1,0 +1,54 @@
+# Reviewer commands. `task --list` prints every task and what it does.
+#
+#   task run evals
+#   task run ask -- "What was our total recognized revenue in USD for paid invoices in 2024?"
+#   task build
+#   task python:evals
+
+version: "3"
+
+vars:
+  IMAGE: cloudnova
+  QUESTION: What was our total recognized revenue in USD for paid invoices in 2024?
+
+tasks:
+  default:
+    desc: Same as `task run evals` — build the image and run all evals
+    cmds:
+      - task: evals
+
+  run:
+    desc: Prefix only. Use `task run evals` or `task run ask -- "…"`.
+    cmds:
+      - "true"
+
+  evals:
+    aliases: [run:evals]
+    desc: Run the evals — process CHECK-H-* then CloudNova C-* / G1–G6 (Docker)
+    cmds:
+      - docker build -t {{.IMAGE}} .
+      - docker run --rm {{.IMAGE}}
+
+  ask:
+    aliases: [run:ask]
+    desc: Ask a stakeholder question. `task run ask -- "your question"`
+    cmds:
+      - docker run --rm {{.IMAGE}} python3 -m harness pipeline ask --out ./runs/cloudnova "{{if .CLI_ARGS}}{{.CLI_ARGS}}{{else}}{{.QUESTION}}{{end}}"
+
+  build:
+    desc: Build the reviewer Docker image (`cloudnova`)
+    cmds:
+      - docker build -t {{.IMAGE}} .
+
+  python:evals:
+    desc: Run the evals with local Python (no Docker)
+    dir: sdd-harness
+    cmds:
+      - python3 -m harness eval
+      - python3 -m harness pipeline eval --out ./runs/cloudnova
+
+  python:ask:
+    desc: Ask a stakeholder question with local Python. `task python:ask -- "your question"`
+    dir: sdd-harness
+    cmds:
+      - python3 -m harness pipeline ask --out ./runs/cloudnova "{{if .CLI_ARGS}}{{.CLI_ARGS}}{{else}}{{.QUESTION}}{{end}}"
