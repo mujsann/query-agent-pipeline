@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "id": "G1",
+      "question": "What was our total recognized revenue in USD for **paid** invoices in 2024?",
+      "expect": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "G2",
+      "question": "Which **region** has the highest average MRR per account?",
+      "expect": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "G3",
+      "question": "How much have we given back in **refunds**?",
+      "expect": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "G4",
+      "question": "What's the **churn rate** among Enterprise accounts vs Starter?",
+      "expect": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "G5",
+      "question": "List the top 5 accounts by revenue, and flag any with **CSAT \u2264 2**.",
+      "expect": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "G6",
+      "question": "How many invoices are stuck in **pending/failed** and what's the exposed $?",
+      "expect": {
+        "outcome": "pass"
+      }
+    },
+    {
+      "id": "G-FAIL-SCHEMA",
+      "question": "Which sales owner has the most refunded ARR?",
+      "expect": {
+        "outcome": "expected_fail",
+        "error_codes": [
+          "unsupported_question"
+        ]
+      }
+    },
+    {
+      "id": "G-FAIL-DATE",
+      "question": "What was recognized revenue from invoices issued on 5 March 2024?",
+      "expect": {
+        "outcome": "expected_fail",
+        "error_codes": [
+          "ambiguous_unresolved",
+          "unsupported_question"
+        ]
+      }
+    }
+  ]
+}

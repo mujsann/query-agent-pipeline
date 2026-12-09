@@ -1,0 +1,141 @@
+[
+  {
+    "id": "G1",
+    "question": "What was our total recognized revenue in USD for **paid** invoices in 2024?",
+    "model": "nl2sql",
+    "intent": "g1",
+    "sql": "SELECT amount_usd FROM invoices WHERE status = 'paid' AND invoice_date >= '2024-01-01' AND invoice_date <= '2024-12-31'",
+    "answer": {
+      "type": "money_usd",
+      "value": "29565429.39",
+      "unit": "USD"
+    },
+    "error": null
+  },
+  {
+    "id": "G2",
+    "question": "Which **region** has the highest average MRR per account?",
+    "model": "nl2sql",
+    "intent": "g2",
+    "sql": "SELECT mrr_region, mrr_usd FROM accounts WHERE mrr_usd IS NOT NULL",
+    "answer": {
+      "type": "ranking",
+      "value": {
+        "top_region": "APAC",
+        "avg_mrr_usd": "6162.91",
+        "n_accounts": 679,
+        "all_regions": {
+          "LATAM": "5183.19",
+          "NA": "5599.91",
+          "EMEA": "5714.60",
+          "APAC": "6162.91"
+        }
+      },
+      "unit": "USD"
+    },
+    "error": null
+  },
+  {
+    "id": "G3",
+    "question": "How much have we given back in **refunds**?",
+    "model": "nl2sql",
+    "intent": "g3",
+    "sql": "SELECT amount_usd FROM invoices WHERE status = 'refunded'",
+    "answer": {
+      "type": "money_usd",
+      "value": "8200645.85",
+      "unit": "USD"
+    },
+    "error": null
+  },
+  {
+    "id": "G4",
+    "question": "What's the **churn rate** among Enterprise accounts vs Starter?",
+    "model": "nl2sql",
+    "intent": "g4",
+    "sql": "SELECT plan, churned FROM accounts WHERE plan IN ('enterprise', 'starter')",
+    "answer": {
+      "type": "percent",
+      "value": {
+        "enterprise": {
+          "churned_n": 171,
+          "accounts_n": 780,
+          "pct_1dp": "21.9"
+        },
+        "starter": {
+          "churned_n": 354,
+          "accounts_n": 1882,
+          "pct_1dp": "18.8"
+        }
+      },
+      "unit": "percent"
+    },
+    "error": null
+  },
+  {
+    "id": "G5",
+    "question": "List the top 5 accounts by revenue, and flag any with **CSAT \u2264 2**.",
+    "model": "nl2sql",
+    "intent": "g5",
+    "sql": "SELECT account_id, recognized_usd_total, csat_score FROM accounts ORDER BY CAST(recognized_usd_total AS REAL) DESC, account_id LIMIT 5",
+    "answer": {
+      "type": "ranking",
+      "value": [
+        {
+          "rank": 1,
+          "account_id": "ACC-9893",
+          "recognized_usd": "845500.00",
+          "csat_score": null,
+          "csat_le_2": false
+        },
+        {
+          "rank": 2,
+          "account_id": "ACC-3142",
+          "recognized_usd": "764777.50",
+          "csat_score": 2,
+          "csat_le_2": true
+        },
+        {
+          "rank": 3,
+          "account_id": "ACC-1214",
+          "recognized_usd": "759750.00",
+          "csat_score": 5,
+          "csat_le_2": false
+        },
+        {
+          "rank": 4,
+          "account_id": "ACC-6728",
+          "recognized_usd": "757400.00",
+          "csat_score": 4,
+          "csat_le_2": false
+        },
+        {
+          "rank": 5,
+          "account_id": "ACC-5719",
+          "recognized_usd": "753405.00",
+          "csat_score": 5,
+          "csat_le_2": false
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "id": "G6",
+    "question": "How many invoices are stuck in **pending/failed** and what's the exposed $?",
+    "model": "nl2sql",
+    "intent": "g6",
+    "sql": "SELECT status, amount_usd FROM invoices WHERE status IN ('pending', 'failed')",
+    "answer": {
+      "type": "number+money",
+      "value": {
+        "count": 903,
+        "pending_n": 505,
+        "failed_n": 398,
+        "exposed_usd": "26611016.45"
+      },
+      "unit": "USD"
+    },
+    "error": null
+  }
+]

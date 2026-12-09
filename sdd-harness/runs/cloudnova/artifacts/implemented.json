@@ -1,0 +1,24 @@
+{
+  "proceeded": true,
+  "at": "2026-12-08T21:42:07+00:00",
+  "specs_sha256": {
+    "cleaning.md": "4601633311c88ae352e34c77ce3cc08b9bbef4cd5e2ae2932a72201c28a2b106",
+    "constitution.md": "da3207a01e30be7da3d99175ecd016973d66c03301964e5935972845504856f0",
+    "docs.md": "a43a9f43f7afff53064a9e7785297d497b97f8a8848fd823608ea82af438e23d",
+    "eval.md": "4ab50fea033ee14f3c4db7aaab82b7ad1002ac9316b1064afee30c9425e8cdb6",
+    "nl-to-query.md": "e90c8862c1ca789cf1810bd03e2d1d9065ea7676343192a61659818e43290e41",
+    "samples.md": "5a5b236084e7eca7b5445c4c0702e988f00a3bd26c4de10cc3850b44f51edcce"
+  },
+  "skills": [
+    "pipeline",
+    "nlp",
+    "eval",
+    "docs"
+  ],
+  "problem_id": "cloudnova-track-b",
+  "plan": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/plan/subagents.json",
+  "pipeline": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/pipeline",
+  "delegate_cloudnova": false,
+  "spawned_cloud_agents": false,
+  "limitation": "Cursor cloud agents are not spawned. pipeline/ is generated locally from context + skills + tools."
+}

@@ -1,0 +1,6 @@
+{
+  "id": "nl2sql",
+  "default": "nl2sql",
+  "env": "HARNESS_NLP_MODEL is optional; unset uses default",
+  "swap": "HARNESS_NLP_MODEL=<id>, or tune --lever nlp-model --model <id>, or drop models/<id>.py and edit this file"
+}

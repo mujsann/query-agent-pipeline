@@ -1,0 +1,48 @@
+{
+  "status": "ran",
+  "created_at": "2026-12-08T21:15:57+00:00",
+  "context_file": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/uploads/BUSINESS_CONTEXT (1).md",
+  "context_stored": {
+    "path": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/uploads/BUSINESS_CONTEXT (1).md",
+    "name": "BUSINESS_CONTEXT (1).md",
+    "bytes": 5380,
+    "sha256": "4ecdcd827314797339453be837d093b02380fcf685ff256553126fea9a853701",
+    "copied": true,
+    "stored_as": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/context/BUSINESS_CONTEXT (1).md"
+  },
+  "supporting_files": [
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/uploads/cloudnova_invoices (1).csv"
+  ],
+  "supporting_stored": [
+    {
+      "path": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/uploads/cloudnova_invoices (1).csv",
+      "name": "cloudnova_invoices (1).csv",
+      "bytes": 747934,
+      "sha256": "01f89052fda7ddd8a89ad96933397d6fe5243b2d5858d06b298759294b0d641a",
+      "copied": false
+    }
+  ],
+  "notes": "Track B: dirty ledger Q&A",
+  "skills": [
+    "pipeline",
+    "nlp",
+    "eval",
+    "docs"
+  ],
+  "problem_id": "cloudnova-track-b",
+  "brief_excerpt": "# CloudNova — Business Context & Data Dictionary",
+  "noninteractive": true,
+  "specs": [
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/specs/constitution.md",
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/specs/cleaning.md",
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/specs/nl-to-query.md",
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/specs/eval.md",
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/specs/docs.md",
+    "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/specs/samples.md"
+  ],
+  "reviewed_at": "2026-12-08T21:16:00+00:00",
+  "review": "yes",
+  "ran_at": "2026-12-08T21:42:07+00:00",
+  "pipeline": "/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/sdd-harness/runs/cloudnova/pipeline",
+  "tune_round": 1
+}

@@ -1,0 +1,137 @@
+{
+  "limitation": "This process does not spawn Cursor cloud agents. Execute this plan later.",
+  "problem_id": "cloudnova-track-b",
+  "skills": [
+    "pipeline",
+    "nlp",
+    "eval",
+    "docs"
+  ],
+  "gate": "approved",
+  "execution_order": [
+    "spec-writer",
+    "human-gate",
+    "cleaner",
+    "nl-to-query",
+    "eval"
+  ],
+  "teaching": "/cursor/stores/self/docs/subagents.md",
+  "locked_goldens": [
+    "/cursor/stores/self/docs/specs/cleaning-and-model.md",
+    "/cursor/stores/self/docs/specs/nl-to-query.md",
+    "/cursor/stores/self/docs/specs/eval-harness.md",
+    "/cursor/stores/self/docs/specs/api-and-run.md",
+    "/cursor/stores/self/docs/teaching-guide.md"
+  ],
+  "agents": [
+    {
+      "id": "spec-writer",
+      "spawn": false,
+      "after": [],
+      "role": "IEEE-830-verifiable specs; no implementation",
+      "skill": "docs",
+      "tools": [
+        "Read",
+        "Write",
+        "Grep"
+      ],
+      "inputs": [
+        "context/",
+        "notes.md"
+      ],
+      "outputs": [
+        "specs/"
+      ],
+      "do_not": [
+        "write pipeline code",
+        "paste the full CSV",
+        "spawn implementers before the gate"
+      ],
+      "reason": "specs already emitted by harness init; parent edits or re-init instead of spawning"
+    },
+    {
+      "id": "cleaner",
+      "spawn": true,
+      "after": [
+        "human-gate"
+      ],
+      "role": "Pure transform of the file on disk. No LLM in the cleaner.",
+      "skill": "pipeline",
+      "tools": [
+        "Read",
+        "Write",
+        "Shell"
+      ],
+      "inputs": [
+        "specs/cleaning.md",
+        "specs/samples.md",
+        "supporting CSV path"
+      ],
+      "outputs": [
+        "cleaned tables",
+        "unit checks C-*"
+      ],
+      "do_not": [
+        "vector index the ledger",
+        "invent columns",
+        "edit locked goldens"
+      ],
+      "reason": "implement against locked cleaning-and-model.md; do not fork goldens"
+    },
+    {
+      "id": "nl-to-query",
+      "spawn": true,
+      "after": [
+        "human-gate",
+        "cleaner"
+      ],
+      "role": "NL \u2192 structured query \u2192 execute against the cleaned closed schema.",
+      "skill": "nlp",
+      "tools": [
+        "Read",
+        "Write",
+        "Shell"
+      ],
+      "inputs": [
+        "specs/nl-to-query.md",
+        "cleaned schema"
+      ],
+      "outputs": [
+        "ask path",
+        "shown SQL"
+      ],
+      "do_not": [
+        "RAG for totals",
+        "execute unknown columns",
+        "edit locked goldens"
+      ]
+    },
+    {
+      "id": "eval",
+      "spawn": true,
+      "after": [
+        "human-gate",
+        "nl-to-query"
+      ],
+      "role": "Binary graders; isolate trials; include expected-fail.",
+      "skill": "eval",
+      "tools": [
+        "Read",
+        "Shell"
+      ],
+      "inputs": [
+        "specs/eval.md",
+        "product CLI"
+      ],
+      "outputs": [
+        "eval/results.json",
+        "exit 0 iff required cases pass"
+      ],
+      "do_not": [
+        "1\u20135 helpfulness judge",
+        "score only the number",
+        "edit locked goldens"
+      ]
+    }
+  ]
+}

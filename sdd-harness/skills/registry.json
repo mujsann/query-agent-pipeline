@@ -1,0 +1,32 @@
+{
+  "skills": [
+    {
+      "id": "pipeline",
+      "aliases": ["etl", "clean", "transform"],
+      "signals": ["csv", "dirty", "invoice", "ledger", "normalize", "status", "fx", "dedup", "quarantine", "transform"],
+      "agent": "cleaner",
+      "path": "pipeline/SKILL.md"
+    },
+    {
+      "id": "nlp",
+      "aliases": ["nl-to-query", "nl2sql", "text-to-sql"],
+      "signals": ["natural language", "question", "sql", "ask", "stakeholder", "rag", "query", "nl-to-query"],
+      "agent": "nl-to-query",
+      "path": "nlp/SKILL.md"
+    },
+    {
+      "id": "eval",
+      "aliases": ["evals", "golden"],
+      "signals": ["eval", "golden", "pass/fail", "grader", "stakeholder question", "expected-fail", "expected fail"],
+      "agent": "eval",
+      "path": "eval/SKILL.md"
+    },
+    {
+      "id": "docs",
+      "aliases": ["teaching", "guide"],
+      "signals": ["document", "teaching", "spec", "readme", "briefing", "business context"],
+      "agent": "spec-writer",
+      "path": "docs/SKILL.md"
+    }
+  ]
+}

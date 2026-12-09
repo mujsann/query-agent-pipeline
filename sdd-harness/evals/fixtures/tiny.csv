@@ -1,0 +1,4 @@
+invoice_id,account_id,status,amount,plan,contact_email
+INV-000001,ACC-0001,Complete,"$4,900.00",Professional,ada_at_example.com
+INV-000002,ACC-0002,REFUND,"$-4,900.00",Pro,bob@example.com
+INV-000003,ACC-0003,paid,1200.00 EUR,Tier 3,cara@example.com

@@ -1,0 +1,67 @@
+{
+  "round": 1,
+  "at": "2026-12-08T21:25:50+00:00",
+  "lever": "fewshot",
+  "hypothesis": "If we add failed cases as few-shot lessons, routing/specs see those failure modes.",
+  "change": {
+    "lever": "fewshot",
+    "examples_added": 7,
+    "ids": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "note-1"
+    ]
+  },
+  "before": {
+    "skills": [
+      "pipeline",
+      "nlp",
+      "eval",
+      "docs"
+    ],
+    "problem_id": "cloudnova-track-b",
+    "boost": [],
+    "excerpt": "# CloudNova \u2014 Business Context & Data Dictionary"
+  },
+  "goldens_fingerprint": {
+    "/cursor/stores/self/docs/specs/cleaning-and-model.md": [
+      1796749243000000000,
+      25813
+    ],
+    "/cursor/stores/self/docs/specs/nl-to-query.md": [
+      1796749270000000000,
+      12805
+    ],
+    "/cursor/stores/self/docs/specs/eval-harness.md": [
+      1796749325000000000,
+      13113
+    ],
+    "/cursor/stores/self/docs/specs/api-and-run.md": [
+      1796749319000000000,
+      7135
+    ],
+    "/cursor/stores/self/docs/teaching-guide.md": [
+      1796749144000000000,
+      38592
+    ]
+  },
+  "limitation": "No gradient update, LoRA, or API fine-tune. Overlay + remeasure only.",
+  "after": {
+    "skills": [
+      "pipeline",
+      "nlp",
+      "eval",
+      "docs"
+    ],
+    "problem_id": "cloudnova-track-b",
+    "boost": [],
+    "excerpt": "# CloudNova \u2014 Business Context & Data Dictionary"
+  },
+  "goldens_untouched": true,
+  "verdict": "keep",
+  "verdict_rule": "keep only if target improved and locked goldens unchanged"
+}

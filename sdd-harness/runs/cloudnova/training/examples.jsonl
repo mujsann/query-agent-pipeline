@@ -1,0 +1,7 @@
+{"id": "G1", "lesson": "failed G1: ['g.money_usd', 'g.sql_predicates', 'g.provenance']", "skill": "eval"}
+{"id": "G2", "lesson": "failed G2: ['g.region_top', 'g.money_usd']", "skill": "eval"}
+{"id": "G3", "lesson": "failed G3: ['g.money_usd']", "skill": "eval"}
+{"id": "G4", "lesson": "failed G4: ['g.percent']", "skill": "eval"}
+{"id": "G5", "lesson": "failed G5: ['g.ranking']", "skill": "eval"}
+{"id": "G6", "lesson": "failed G6: ['g.count', 'g.money_usd']", "skill": "eval"}
+{"id": "note-1", "lesson": "G1-G6 need money/region SQL not COUNT(*); keyword compiler is insufficient", "skill": "eval"}

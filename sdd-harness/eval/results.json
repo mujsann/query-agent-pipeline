@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "id": "H-MISSING-CONTEXT",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-SPECS-GENERATED",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-NO-GATE",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-YES-PROCEEDS",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-SKILL-CLOUDNOVA",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-FAIL-UNAPPROVED",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-TUNE-NO-SESSION",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-TUNE-REEVAL",
+      "status": "PASS",
+      "graders_failed": []
+    },
+    {
+      "id": "H-GOLDENS-UNTOUCHED",
+      "status": "PASS",
+      "graders_failed": []
+    }
+  ],
+  "failed": 0
+}

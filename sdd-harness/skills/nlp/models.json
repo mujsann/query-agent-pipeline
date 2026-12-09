@@ -1,0 +1,25 @@
+{
+  "default": "nl2sql",
+  "contract": "Each models/<id>.py must define compile_question(question: str, ctx: dict) -> dict with keys sql, assumptions, error.",
+  "swap": [
+    "Drop a new file in skills/nlp/models/<id>.py (or DIR/pipeline/models/<id>.py).",
+    "Select it: HARNESS_NLP_MODEL=<id>, or edit DIR/pipeline/nlp_model.json, or python3 -m harness tune --lever nlp-model --model <id>."
+  ],
+  "models": [
+    {
+      "id": "nl2sql",
+      "file": "nl2sql.py",
+      "description": "Small ML: TF-IDF + class centroids, then SQL templates on cleaned tables. Default."
+    },
+    {
+      "id": "keyword",
+      "file": "keyword.py",
+      "description": "Legacy keyword COUNT(*). Not used unless selected."
+    },
+    {
+      "id": "http",
+      "file": "http.py",
+      "description": "POST question+schema to HARNESS_NLP_ENDPOINT. Swap in any hosted model without changing ask.py."
+    }
+  ]
+}

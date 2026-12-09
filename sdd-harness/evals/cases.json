@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "H-MISSING-CONTEXT",
+      "expect": { "outcome": "pass" },
+      "notes": "init without --context exits 2 and does not write specs/"
+    },
+    {
+      "id": "H-SPECS-GENERATED",
+      "expect": { "outcome": "pass" },
+      "notes": "init with CloudNova-like context writes constitution + skill specs; CSV not inlined wholesale"
+    },
+    {
+      "id": "H-NO-GATE",
+      "expect": { "outcome": "pass" },
+      "notes": "review --no then run does not implement"
+    },
+    {
+      "id": "H-YES-PROCEEDS",
+      "expect": { "outcome": "pass" },
+      "notes": "review --yes then run writes implemented.json and subagents.json"
+    },
+    {
+      "id": "H-SKILL-CLOUDNOVA",
+      "expect": { "outcome": "pass" },
+      "notes": "CloudNova-like brief routes pipeline, nlp, eval"
+    },
+    {
+      "id": "H-FAIL-UNAPPROVED",
+      "expect": { "outcome": "expected_fail" },
+      "notes": "run without --yes must refuse; eval passes when the product refuses"
+    },
+    {
+      "id": "H-TUNE-NO-SESSION",
+      "expect": { "outcome": "pass" },
+      "notes": "tune without session and without --brief exits 2"
+    },
+    {
+      "id": "H-TUNE-REEVAL",
+      "expect": { "outcome": "pass" },
+      "notes": "weak brief + tune --boost eval --reeval records before/after; eval skill appears; goldens untouched"
+    }
+  ]
+}

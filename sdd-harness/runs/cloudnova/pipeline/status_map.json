@@ -1,0 +1,18 @@
+{
+  "paid": "paid",
+  "complete": "paid",
+  "completed": "paid",
+  "success": "paid",
+  "pending": "pending",
+  "in_review": "pending",
+  "awaiting": "pending",
+  "failed": "failed",
+  "declined": "failed",
+  "error": "failed",
+  "refunded": "refunded",
+  "refund": "refunded",
+  "charged_back": "refunded",
+  "void": "void",
+  "cancelled": "void",
+  "canceled": "void"
+}

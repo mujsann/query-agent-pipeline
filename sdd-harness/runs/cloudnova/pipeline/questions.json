@@ -1,0 +1,10 @@
+{
+  "questions": [
+    "What was our total recognized revenue in USD for **paid** invoices in 2024?",
+    "Which **region** has the highest average MRR per account?",
+    "How much have we given back in **refunds**?",
+    "What's the **churn rate** among Enterprise accounts vs Starter?",
+    "List the top 5 accounts by revenue, and flag any with **CSAT \u2264 2**.",
+    "How many invoices are stuck in **pending/failed** and what's the exposed $?"
+  ]
+}

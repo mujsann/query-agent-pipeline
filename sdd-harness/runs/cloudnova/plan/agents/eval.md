@@ -1,0 +1,23 @@
+# Agent: eval
+
+Goal: Binary graders; isolate trials; include expected-fail.
+
+Context:
+- Problem context: `/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/uploads/BUSINESS_CONTEXT (1).md`
+- Agreed specs: DIR/specs/ (agreed after review --yes)
+- Supporting data path (do not paste): `/cursor/stores/bc-25c94491-0843-49e2-8848-6b969bc77ece/uploads/cloudnova_invoices (1).csv`
+- problem_id: `cloudnova-track-b`
+- Teaching: `/cursor/stores/self/docs/subagents.md`
+
+Constraints:
+- Tools you may use: Read, Shell
+- Inputs: specs/eval.md, product CLI
+- Outputs: eval/results.json, exit 0 iff required cases pass
+- Do not: 1–5 helpfulness judge; score only the number; edit locked goldens
+- Gate is `approved`. Do not start after-gate work unless gate is approved.
+- Leave locked CloudNova goldens untouched if this is cloudnova-track-b.
+
+Done when: outputs exist and the named CHECK-* / command for this role exits 0.
+
+Spawn: True
+After: human-gate, nl-to-query
