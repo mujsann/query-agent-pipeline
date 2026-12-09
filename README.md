@@ -1,6 +1,6 @@
 # CloudNova Track B
 
-I built a spec-driven pipeline for CloudNova's dirty invoice ledger. The six questions are totals, rates, and rankings, so I clean the CSV into SQLite and answer with SQL. RAG would only retrieve a handful of rows and still couldn't honestly sum paid 2024 revenue, so I didn't go that way.
+A spec-driven pipeline for CloudNova's dirty invoice ledger. The six questions are totals, rates, and rankings, so I clean the CSV into SQLite and answer with SQL. RAG would only retrieve a handful of rows and still couldn't honestly sum paid 2024 revenue, so I didn't go that way.
 
 The loop is in `sdd-harness`. It writes specs, I approve with `--yes`, then it generates the cleaner, the SQLite store, the ask CLI, and the evals.
 
@@ -128,8 +128,6 @@ Input validation on ask: empty question, unknown columns, split dates, non-SELEC
 
 ## Improvements for production-grade work
 
-This take-home is a local CLI on 5k rows. I would not ship it as-is.
-
 - **HTTP API.** `POST /ask` and `GET /health` with auth, request size limits, timeouts, and rate limits. CLI is enough for the assignment; a product needs a service.
 - **Real NL→SQL.** Point the `http` plugin at a hosted model, keep the same SELECT allowlist, and log every compiled query. The TF-IDF centroids only cover the six metrics plus the two refusals.
 - **Provenance.** Attach `date_ambiguous_row_count`, `source_row_indexes` when the set is small, and a SHA-256 of the CSV. Refuse G1–G6 if the file bytes drifted.
@@ -139,5 +137,3 @@ This take-home is a local CLI on 5k rows. I would not ship it as-is.
 - **Observability.** Structured logs, latency, refuse-rate, and an audit of SQL that ran. The current eval prints lines to stdout.
 - **Scale of English.** A review queue for `unsupported_question`, not a silent `0`. Multiple `--context` files concatenated for spec generation instead of one path.
 - **Secrets.** NLP endpoint credentials via the environment / a secret store, never in the repo or on argv.
-
-I would keep the same contracts: SQL on cleaned tables, typed errors, binary evals including expected-fail. The gap is packaging, auth, a real model, and evidence — not a different answer to Q1.
